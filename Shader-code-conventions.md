@@ -37,8 +37,9 @@ out VertexData {
 } o;
 
 void main() {
-    out.world_pos = u.proj_matrix * u.view_matrix * vec4(in_position, 1);
-    out.color = vec3(in_position.z);
+    o.world_pos = u.proj_matrix * u.view_matrix * vec4(in_position, 1);
+    gl_Position = o.worldPos;
+    o.color = vec3(in_position.z);
 }
 ```
 
@@ -50,7 +51,7 @@ in VertexData {
     vec3 color;
 } i;
 
-layout(location = 0) out vec3 out_color;
+out vec3 out_color;
 
 void main() {
     out_color = i.color;
